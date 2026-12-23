@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>京东外卖两家药房：亲手模拟体验 & 解决方案</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --paper: #ffffff;
+      --paper-soft: #faf9f6;
+      --ink: #1c1917;
+      --ink-2: #44403c;
+      --muted: #78716c;
+      --line: #e7e2d8;
+      --hy: #0f766e;
+      --hy-soft: #ecfdf8;
+      --hy-line: #99e2d4;
+      --jmt: #b45309;
+      --jmt-soft: #fff8eb;
+      --jmt-line: #f6cf92;
+      --risk: #b91c1c;
+      --risk-soft: #fef2f2;
+      --risk-line: #fecaca;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-line: #bbf7d0;
+      --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 70px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--hy), var(--jmt));
+    }
+    .quick-nav {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+      transition: all 0.18s ease;
+    }
+    .quick-nav a:hover { background: #fff; border-color: #cfc7b8; }
+
+    /* Hero */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--hy) 0%, #d97706 55%, var(--jmt) 100%);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f3efe6;
+      color: var(--ink-2);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(23px, 4vw, 33px);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hl-hy { color: var(--hy); }
+    .hl-jmt { color: var(--jmt); }
+    .hero .lead {
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 760px;
+    }
+    .one-liner {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--paper-soft);
+      border-left: 4px solid var(--ink);
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+    .one-liner span { color: var(--risk); }
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 11px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .cta-primary:hover { transform: translateY(-1px); opacity: 0.93; }
+    .cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #fff;
+      color: var(--ink-2);
+      border: 1px solid #d6cfc2;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 11px;
+    }
+
+    /* Section */
+    .section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sec-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .sec-head h2 { font-size: 20px; line-height: 1.3; }
+    .sec-sub { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+
+    /* ================= INTERACTIVE SIMULATOR ================= */
+    .sim-banner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mission-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--paper-soft);
+      border-radius: 12px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .mission-btn:hover { border-color: #cfc7b8; background: #fff; transform: translateY(-1px); }
+    .mission-btn.active { border-color: var(--ink); background: #fff; box-shadow: 0 3px 12px rgba(0,0,0,0.06); }
+    .mission-btn.done { border-color: var(--ok-line); background: var(--ok-soft); }
+    .mission-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .mission-btn.done .mission-top { color: var(--ok); }
+    .mission-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .mission-btn.risk .mission-title { color: #991b1b; }
+    .mission-btn.good .mission-title { color: #166534; }
+
+    .sim-callout {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      background: #fffbeb;
+      color: #78350f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sim-callout.risk { background: var(--risk-soft); border-color: var(--risk-line); color: #7f1d1d; }
+    .sim-callout.ok { background: var(--ok-soft); border-color: var(--ok-line); color: #14532d; }
+
+    .sim-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .btn-sm {
+      border: 1px solid #d6cfc2;
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn-sm:hover { background: #f3efe6; }
+    .btn-sm.danger { border-color: var(--risk-line); color: var(--risk); background: var(--risk-soft); }
+    .btn-sm.danger:hover { background: #fee2e2; }
+    .btn-sm.primary { border-color: var(--ink); color: #fff; background: var(--ink); }
+    .btn-sm.hy { border-color: var(--hy-line); color: var(--hy); background: var(--hy-soft); }
+    .btn-sm.jmt { border-color: var(--jmt-line); color: var(--jmt); background: var(--jmt-soft); }
+    .btn-sm.ok { border-color: var(--ok-line); color: var(--ok); background: var(--ok-soft); }
+
+    /* Shared Pool */
+    .pool-box {
+      border: 2px solid #d6cfc2;
+      border-radius: 16px;
+      padding: 15px;
+      background: var(--paper-soft);
+      margin-bottom: 10px;
+    }
+    .pool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+    }
+    .pool-head h3 { font-size: 15px; display: flex; align-items: center; gap: 7px; }
+    .pool-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e7e2d8;
+      color: var(--ink-2);
+    }
+    .pool-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+    .pool-item {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      transition: all 0.25s ease;
+    }
+    .pool-item.deleted {
+      opacity: 0.42;
+      background: var(--risk-soft);
+      border-style: dashed;
+      border-color: var(--risk-line);
+    }
+    .pool-item.flash {
+      animation: flashRisk 0.7s ease;
+    }
+    @keyframes flashRisk {
+      0%, 100% { box-shadow: none; }
+      50% { box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.35); }
+    }
+    @keyframes flashOk {
+      0%, 100% { box-shadow: none; }
+      50% { box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.3); }
+    }
+    .pool-item-name {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .pool-item-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .pill-mini {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .pill-both { background: #eeebe4; color: #44403c; }
+    .pill-hy { background: var(--hy-soft); color: var(--hy); }
+    .pill-jmt { background: var(--jmt-soft); color: var(--jmt); }
+    .pool-price {
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-bottom: 7px;
+    }
+
+    .sync-arrow {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 4px 0 8px;
+    }
+
+    /* Store Shelves */
+    .shelves-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .shelf {
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid var(--line);
+      background: #fff;
+    }
+    .shelf.hy { border-color: var(--hy-line); background: linear-gradient(180deg, var(--hy-soft), #fff 76px); }
+    .shelf.jmt { border-color: var(--jmt-line); background: linear-gradient(180deg, var(--jmt-soft), #fff 76px); }
+    .shelf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .shelf-head h3 { font-size: 15px; }
+    .shelf.hy .shelf-head h3 { color: var(--hy); }
+    .shelf.jmt .shelf-head h3 { color: var(--jmt); }
+    .shelf-sub { font-size: 11.5px; color: var(--muted); }
+    .shelf-list { display: grid; gap: 8px; }
+    .s-row {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 10px;
+      transition: all 0.25s ease;
+    }
+    .s-row.missing {
+      background: var(--risk-soft);
+      border: 1.5px dashed var(--risk-line);
+      color: #991b1b;
+      font-size: 12.5px;
+      text-align: center;
+      padding: 14px 8px;
+    }
+    .s-row.off {
+      background: #f5f5f4;
+      border-color: #d6d3d1;
+      opacity: 0.72;
+    }
+    .s-row.flash-risk { animation: flashRisk 0.75s ease; }
+    .s-row.flash-ok { animation: flashOk 0.75s ease; }
+    .s-row.warn {
+      border-color: #f87171;
+      background: #fff5f5;
+    }
+    .s-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .s-name { font-size: 13px; font-weight: 700; }
+    .s-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .st-on { background: var(--ok-soft); color: var(--ok); }
+    .st-off { background: #e7e5e4; color: #57534e; }
+    .s-warn-tag {
+      font-size: 11px;
+      color: var(--risk);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .s-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .ctrl-grp {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #fafaf9;
+    }
+    .ctrl-grp span {
+      padding: 2px 7px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 48px;
+      text-align: center;
+    }
+    .ctrl-grp button {
+      border: 0;
+      background: #fff;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink-2);
+    }
+    .ctrl-grp button:hover { background: #f3efe6; }
+
+    /* Customer Phone Preview */
+    .phone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .phone {
+      border: 2px solid #292524;
+      border-radius: 18px;
+      padding: 12px;
+      background: #fff;
+    }
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .phone-pill {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f3efe6;
+      color: var(--ink-2);
+    }
+    .phone-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #ece7dc;
+    }
+    .phone-item:last-child { border-bottom: 0; }
+    .phone-empty {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 10px 0;
+      text-align: center;
+    }
+    .p-badge-err {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--risk);
+      background: var(--risk-soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+      margin-left: 5px;
+    }
+
+    /* Event Log */
+    .log-box {
+      margin-top: 12px;
+      border-radius: 12px;
+      background: #1c1917;
+      color: #e7e5e4;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      max-height: 145px;
+      overflow-y: auto;
+    }
+    .log-line {
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .log-line:last-child { border-bottom: 0; }
+    .log-line.risk { color: #fca5a5; }
+    .log-line.ok { color: #86efac; }
+
+    /* KPI / Data */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      border-radius: 14px;
+      padding: 13px 10px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .kpi .num { font-size: 25px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .kpi.hy .num { color: var(--hy); }
+    .kpi.jmt .num { color: var(--jmt); }
+    .kpi.risk { background: var(--risk-soft); border-color: var(--risk-line); }
+    .kpi.risk .num { color: var(--risk); }
+
+    .union-bar {
+      display: flex;
+      height: 44px;
+      border-radius: 13px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .seg { display: flex; align-items: center; justify-content: center; padding: 0 6px; white-space: nowrap; overflow: hidden; }
+    .seg-hy { background: var(--hy); }
+    .seg-both { background: #57534e; }
+    .seg-jmt { background: var(--jmt); }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-bottom: 16px;
+    }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+    /* Steps & Truth */
+    .steps { display: grid; gap: 10px; margin-bottom: 16px; }
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+    }
+    .step-badge {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: var(--ink); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 14px;
+    }
+    .step-badge.hy { background: var(--hy); }
+    .step-badge.jmt { background: var(--jmt); }
+    .step h3 { font-size: 15.5px; margin-bottom: 2px; }
+    .step p { font-size: 13.5px; color: var(--ink-2); }
+
+    .truth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .truth-card { border-radius: 14px; padding: 15px 16px; border: 1px solid var(--line); font-size: 13.5px; }
+    .truth-card.confirmed { background: var(--ok-soft); border-color: var(--ok-line); }
+    .truth-card.tocheck { background: #fffbeb; border-color: #fde68a; }
+    .truth-card h3 { font-size: 14.5px; margin-bottom: 6px; }
+    .truth-card.confirmed h3 { color: var(--ok); }
+    .truth-card.tocheck h3 { color: #92400e; }
+    .truth-card ul { padding-left: 18px; color: var(--ink-2); }
+    .truth-card li { margin-bottom: 4px; }
+
+    /* Decision Builder */
+    .q-block {
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .q-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .q-opts { display: flex; gap: 7px; flex-wrap: wrap; }
+    .opt-btn {
+      border: 1px solid #d6cfc2; background: #fff; color: var(--ink-2);
+      padding: 7px 13px; border-radius: 9px; font-size: 13px; cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.selected { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+    .reply-box {
+      margin-top: 14px; border-radius: 14px; background: #1c1917; color: #fafaf9; padding: 15px 16px;
+    }
+    .reply-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .reply-top span { font-size: 12px; color: #a8a29e; font-weight: 600; }
+    .copy-btn {
+      border: 0; background: #0f766e; color: #fff; padding: 6px 13px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .copy-btn:hover { background: #115e59; }
+    .reply-text { font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; }
+
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; }
+
+    @media (max-width: 820px) {
+      .sim-banner { grid-template-columns: repeat(2, 1fr); }
+      .pool-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .hero { padding: 24px 18px; }
+      .section { padding: 18px 14px; }
+      .shelves-grid, .phone-grid, .truth-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .pool-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>京东外卖两家药房 · 交互模拟演示</span>
+      </div>
+      <nav class="quick-nav">
+        <a href="#sim">亲手模拟</a>
+        <a href="#data">真实数字</a>
+        <a href="#plan">执行方案</a>
+        <a href="#decide">你来拍板</a>
+      </nav>
+    </div>
+
+    <section class="hero">
+      <span class="tag">不用听解释 · 亲手点 30 秒就懂</span>
+      <h1>
+        <span class="hl-hy">荷韵店</span> 和 <span class="hl-jmt">济民堂</span> 到底卡在哪里？
+      </h1>
+      <p class="lead">
+        这两家店在京东后台挂在<strong>同一个商家主体（orgCode: 74341）</strong>下面。你可以直接用下面的模拟器亲手操作一下，马上就明白为什么<strong>不能两张表直接各导各的</strong>。
+      </p>
+      <div class="one-liner">
+        记住一句话：<span>「共用一本总菜谱，各自管各自货架」</span> —— <strong>总库合并建 1 次，分店再调价格、库存和可售。</strong>
+      </div>
+      <div class="cta-row">
+        <a class="cta-primary" href="#sim">👇 立即开始亲手模拟</a>
+        <a class="cta-ghost" href="#decide">直接看要拍板的 3 件事</a>
+      </div>
+    </section>
+
+    <!-- ================= 1. INTERACTIVE SIMULATOR ================= -->
+    <section class="section" id="sim">
+      <div class="sec-head">
+        <div class="sec-num">1</div>
+        <div>
+          <h2>亲手试一试：两家店后台联动模拟器</h2>
+          <div class="sec-sub">用 4 个真实结构代表全部 2,457 个药（含异价款、荷韵独有、顺心独有），点按钮看会发生什么。</div>
+        </div>
+      </div>
+
+      <!-- 4 Guided Experiments -->
+      <div class="sim-banner" id="missions">
+        <button class="mission-btn risk" id="m-del">
+          <div class="mission-top"><span>实验 1 · 踩坑</span><span id="m-del-st">点击体验</span></div>
+          <div class="mission-title">在总库删掉 1 个药</div>
+        </button>
+        <button class="mission-btn risk" id="m-import">
+          <div class="mission-top"><span>实验 2 · 踩坑</span><span id="m-import-st">点击体验</span></div>
+          <div class="mission-title">直接连导两张建品表</div>
+        </button>
+        <button class="mission-btn" id="m-shelf">
+          <div class="mission-top"><span>实验 3 · 理解隔离</span><span id="m-shelf-st">点击体验</span></div>
+          <div class="mission-title">只在门店层改价 / 下架</div>
+        </button>
+        <button class="mission-btn good" id="m-fix">
+          <div class="mission-top"><span>实验 4 · 正解</span><span id="m-fix-st">点击体验</span></div>
+          <div class="mission-title">一键应用正确方案</div>
+        </button>
+      </div>
+
+      <div class="sim-callout" id="sim-callout">
+        <div id="sim-callout-text">💡 <strong>怎么玩：</strong>依次点上面 4 个实验按钮（或者自己随意点下面的「删除 / 改价 / 改库存 / 设为不可售」），随时看下方顾客手机里的真实效果。</div>
+        <button class="btn-sm" id="btn-reset">重置模拟器</button>
+      </div>
+
+      <!-- Layer 1: Shared Pool -->
+      <div class="pool-box">
+        <div class="pool-head">
+          <h3>
+            <span>📖 第 1 层：商家商品管理（共享总库）</span>
+            <span class="pool-badge">orgCode: 74341 · 两店共用</span>
+          </h3>
+          <div class="pool-actions">
+            <button class="btn-sm hy" id="btn-imp-hy">模拟导入『荷韵表』</button>
+            <button class="btn-sm jmt" id="btn-imp-jmt">模拟导入『顺心表』</button>
+          </div>
+        </div>
+        <div class="pool-grid" id="pool-grid"></div>
+      </div>
+
+      <div class="sync-arrow">⬇ 总库只要增 / 删，两家店的货架都会同步增 / 删 ⬇</div>
+
+      <!-- Layer 2: Independent Store Shelves -->
+      <div class="shelves-grid">
+        <div class="shelf hy">
+          <div class="shelf-head">
+            <div>
+              <h3>荷韵店 · 门店商品管理</h3>
+              <div class="shelf-sub">门店编号：25115970（目标只卖：甲 / 乙 / 丙）</div>
+            </div>
+            <span class="pool-badge" style="background: var(--hy-soft); color: var(--hy);">独立货架</span>
+          </div>
+          <div class="shelf-list" id="shelf-hy"></div>
+        </div>
+
+        <div class="shelf jmt">
+          <div class="shelf-head">
+            <div>
+              <h3>济民堂 · 门店商品管理</h3>
+              <div class="shelf-sub">门店编号：25159707（目标只卖：甲 / 乙 / 丁）</div>
+            </div>
+            <span class="pool-badge" style="background: var(--jmt-soft); color: var(--jmt);">独立货架</span>
+          </div>
+          <div class="shelf-list" id="shelf-jmt"></div>
+        </div>
+      </div>
+
+      <!-- Customer View -->
+      <div style="margin-top: 14px; font-size: 13.5px; font-weight: 700; color: var(--ink-2);">
+        📱 实时预览：外卖顾客点开两家店时，实际看到什么？
+        <span style="font-weight: 400; color: var(--muted); font-size: 12px;">（只展示「可售」且未删除的商品；标红表示串品或卖错价）</span>
+      </div>
+      <div class="phone-grid">
+        <div class="phone">
+          <div class="phone-top">
+            <span style="color: var(--hy);">顾客打开：荷韵店</span>
+            <span class="phone-pill" id="phone-hy-cnt">0 个可见</span>
+          </div>
+          <div id="phone-hy"></div>
+        </div>
+        <div class="phone">
+          <div class="phone-top">
+            <span style="color: var(--jmt);">顾客打开：济民堂</span>
+            <span class="phone-pill" id="phone-jmt-cnt">0 个可见</span>
+          </div>
+          <div id="phone-jmt"></div>
+        </div>
+      </div>
+
+      <div style="margin-top: 10px; font-size: 12px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 12px;">
+        <strong>诚实说明：</strong>模拟器里「第 1 层共用」已 100% 实测确认（之前删 49,886 条两边同步清零，重导 3,067 条两边同步出现）；「第 2 层门店各自改价/改库存互不影响」是京东平台标准机制，正式全量配置前我们会先拿 <strong>1 个真药实测 10 秒</strong>确认。
+      </div>
+
+      <div class="log-box" id="log-box"></div>
+    </section>
+
+    <!-- ================= 2. REAL DATA ================= -->
+    <section class="section" id="data">
+      <div class="sec-head">
+        <div class="sec-num">2</div>
+        <div>
+          <h2>你给的两张建品表，真实数据账本</h2>
+          <div class="sec-sub">已去掉模板说明行和案例行；两张表都<strong>只有条码和价格，没有库存列</strong>（建完默认库存 0）。</div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi hy"><div class="num">1,405</div><div class="lbl">荷韵京东.xls</div></div>
+        <div class="kpi jmt"><div class="num">1,909</div><div class="lbl">顺心京东12.13(1).xls</div></div>
+        <div class="kpi"><div class="num">2,457</div><div class="lbl">两表合并去重并集</div></div>
+        <div class="kpi risk"><div class="num">663</div><div class="lbl">共有药 · 两店价格不同</div></div>
+      </div>
+
+      <div class="union-bar" aria-label="2457条商品构成">
+        <div class="seg seg-hy" style="width: 22.3%;">荷韵独有 548</div>
+        <div class="seg seg-both" style="width: 34.9%;">共有 857（663 异价）</div>
+        <div class="seg seg-jmt" style="width: 42.8%;">顺心独有 1,052</div>
+      </div>
+      <div class="legend">
+        <span><i style="background: var(--hy);"></i>荷韵独有：<strong>548</strong> 条（22.3%）</span>
+        <span><i style="background: #57534e;"></i>两店共有：<strong>857</strong> 条（34.9%，其中 <strong>663 条</strong>两店价不同，占 77.4%）</span>
+        <span><i style="background: var(--jmt);"></i>顺心独有：<strong>1,052</strong> 条（42.8%）</span>
+      </div>
+    </section>
+
+    <!-- ================= 3. PLAN ================= -->
+    <section class="section" id="plan">
+      <div class="sec-head">
+        <div class="sec-num">3</div>
+        <div>
+          <h2>按这 3 步做，最干净也最省心</h2>
+          <div class="sec-sub">不用手工一个个点，都能靠表和脚本批量完成。</div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-badge">1</div>
+          <div>
+            <h3>清空旧的 3,067 条商品</h3>
+            <p>先把之前重新导进去的 3,067 条（可售 145 / 不可售 2,922，库存均为 0）清空，不留脏数据。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-badge">2</div>
+          <div>
+            <h3>总库只建 1 次：去重并集 2,457 条</h3>
+            <p>把两张表按条形码去重合并成 <strong>1 份 2,457 条的建品表</strong>，一次性建到商家总库，初始库存默认 0。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-badge hy">3A</div>
+          <div>
+            <h3>荷韵店（25115970）按荷韵表刷齐</h3>
+            <p>荷韵表里的 <strong>1,405 个</strong> → 设为荷韵价；顺心独有的 <strong>1,052 个</strong> → 批量设为「不可售」，库存保持 0。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-badge jmt">3B</div>
+          <div>
+            <h3>济民堂（25159707）按顺心表刷齐</h3>
+            <p>顺心表里的 <strong>1,909 个</strong> → 设为顺心价；荷韵独有的 <strong>548 个</strong> → 批量设为「不可售」，库存保持 0。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="truth-grid">
+        <div class="truth-card confirmed">
+          <h3>✅ 已实测确认</h3>
+          <ul>
+            <li>两店共用 <strong>orgCode: 74341</strong> 商家商品库。</li>
+            <li>删 49,886 条后两店同步归零；加 3,067 条后两店同步出现。</li>
+            <li>两个登录账号各自只有 1 家门店查看权限（所以筛选框只看到 1 个）。</li>
+            <li>两张建品表<strong>只有条码和价格，没有库存列</strong>。</li>
+          </ul>
+        </div>
+        <div class="truth-card tocheck">
+          <h3>🔎 下一步提醒</h3>
+          <ul>
+            <li>正式全量刷价前，先用 <strong>1 个真实药品</strong>测一下单店改价/改可售会不会影响另一家店。</li>
+            <li>济民堂目前门店状态为<strong>「休息中 / 禁用」</strong>，开业前记得启用。</li>
+            <li>若想连商品总库都彻底互不可见，唯一办法是联系京东拆成两个独立商家主体。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. DECISION ================= -->
+    <section class="section" id="decide">
+      <div class="sec-head">
+        <div class="sec-num">4</div>
+        <div>
+          <h2>你现在只需要定这 3 件事（点选生成回复）</h2>
+          <div class="sec-sub">选完点「一键复制」，直接发微信就能推进。</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="arch">
+        <div class="q-title">① 后续怎么管理这两家店？</div>
+        <div class="q-opts">
+          <button class="opt-btn selected" data-val="keep">保持同一主体：并集建 1 次 + 分店隔离（推荐，最快）</button>
+          <button class="opt-btn" data-val="split">联系京东拆成两个独立商家主体（彻底分开，流程慢）</button>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="stock">
+        <div class="q-title">② 建完品后库存怎么处理？</div>
+        <div class="q-opts">
+          <button class="opt-btn selected" data-val="zero">先都保持 0（稳妥不超卖，开业前再填）</button>
+          <button class="opt-btn" data-val="erp">另提供两家店的库存表，按表刷入</button>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="test">
+        <div class="q-title">③ 全量刷门店价和可售前，先拿 1 个药测隔离吗？</div>
+        <div class="q-opts">
+          <button class="opt-btn selected" data-val="yes">先测 1 个药确认互不影响（推荐）</button>
+          <button class="opt-btn" data-val="no">直接全量刷</button>
+        </div>
+      </div>
+
+      <div class="reply-box">
+        <div class="reply-top">
+          <span>可直接复制发微信的确认话术</span>
+          <button class="copy-btn" id="copy-btn">一键复制</button>
+        </div>
+        <div class="reply-text" id="reply-text"></div>
+      </div>
+    </section>
+
+    <div class="footer">
+      在线互动演示页（纯前端模拟，不会连接或改动任何真实店铺数据；不含任何账号密码或手机号）。
+    </div>
+  </div>
+
+  <script>
+    // ======= Simulator State (4 representative real-structure SKUs) =======
+    const BASE_SKUS = [
+      { id: "A", name: "药品甲（共有·异价）", bc: "6901986010158", type: "both", wantHy: true, wantJmt: true, hyPrice: 8.8, jmtPrice: 12.8 },
+      { id: "B", name: "药品乙（共有·异价）", bc: "6952262300104", type: "both", wantHy: true, wantJmt: true, hyPrice: 18.8, jmtPrice: 22.0 },
+      { id: "C", name: "药品丙（荷韵独有）", bc: "荷韵独有548个代表", type: "hy", wantHy: true, wantJmt: false, hyPrice: 28.0, jmtPrice: null },
+      { id: "D", name: "药品丁（顺心独有）", bc: "顺心独有1052个代表", type: "jmt", wantHy: false, wantJmt: true, hyPrice: null, jmtPrice: 35.0 }
+    ];
+
+    let state = {};
+    let doneMissions = { del: false, imp: false, shelf: false, fix: false };
+    let logs = [];
+
+    function makeInitialState() {
+      const pool = {};
+      const hy = {};
+      const jmt = {};
+      BASE_SKUS.forEach((s) => {
+        pool[s.id] = { exists: true, poolPrice: s.type === "jmt" ? s.jmtPrice : s.hyPrice };
+        hy[s.id] = { price: s.type === "jmt" ? s.jmtPrice : s.hyPrice, qty: 0, sellable: true };
+        jmt[s.id] = { price: s.type === "jmt" ? s.jmtPrice : s.hyPrice, qty: 0, sellable: true };
+      });
+      return { pool, hy, jmt, flash: {} };
+    }
+
+    function addLog(msg, cls = "") {
+      const t = new Date().toTimeString().slice(0, 8);
+      logs.unshift({ msg: `[${t}] ${msg}`, cls });
+      if (logs.length > 14) logs.pop();
+    }
+
+    function setCallout(html, cls = "") {
+      const el = document.getElementById("sim-callout");
+      el.className = "sim-callout " + cls;
+      document.getElementById("sim-callout-text").innerHTML = html;
+    }
+
+    function markMission(key) {
+      doneMissions[key] = true;
+      const map = { del: "m-del", imp: "m-import", shelf: "m-shelf", fix: "m-fix" };
+      const btn = document.getElementById(map[key]);
+      btn.classList.add("done");
+      document.getElementById(map[key] + "-st").textContent = "已体验 ✓";
+    }
+
+    function triggerFlash(ids, kind = "risk") {
+      state.flash = {};
+      ids.forEach((k) => { state.flash[k] = kind; });
+      render();
+      setTimeout(() => { state.flash = {}; render(); }, 780);
+    }
+
+    function resetSim(silent = false) {
+      state = makeInitialState();
+      if (!silent) {
+        logs = [];
+        addLog("已重置为初始状态：总库有 4 个代表药，两店目前库存均为 0、全部默认可售。");
+        setCallout("💡 <strong>怎么玩：</strong>依次点上面 4 个实验按钮（或者自己随意点下面的「删除 / 改价 / 改库存 / 设为不可售」），随时看下方顾客手机里的真实效果。");
+      }
+      render();
+    }
+
+    // Actions
+    function togglePoolDelete(id) {
+      const s = BASE_SKUS.find((x) => x.id === id);
+      const p = state.pool[id];
+      p.exists = !p.exists;
+      if (!p.exists) {
+        markMission("del");
+        addLog(`你在「总库」删除了 ${s.name} → 荷韵店 & 济民堂货架同时消失！`, "risk");
+        setCallout(`🚨 <strong>看到了吗？</strong>你只在总库删了 <strong>${s.name}</strong>，<strong>荷韵店和济民堂同时没了它！</strong> 这就是之前“在荷韵删掉 49,886 条，济民堂也同步清零”的根本原因。`, "risk");
+        triggerFlash(["pool-" + id, "hy-" + id, "jmt-" + id], "risk");
+      } else {
+        addLog(`你在「总库」恢复了 ${s.name} → 两家店货架同时又出现了！`, "");
+        setCallout(`↩️ <strong>已恢复：</strong>只要总库加回 <strong>${s.name}</strong>，两家店货架会立刻一起出现。`);
+        triggerFlash(["pool-" + id, "hy-" + id, "jmt-" + id], "ok");
+      }
+    }
+
+    function simImport(which) {
+      const isHy = which === "hy";
+      const targetName = isHy ? "荷韵表" : "顺心表";
+      const touched = [];
+      BASE_SKUS.forEach((s) => {
+        const inFile = isHy ? s.wantHy : s.wantJmt;
+        if (!inFile) return;
+        const newPrice = isHy ? s.hyPrice : s.jmtPrice;
+        state.pool[s.id].exists = true;
+        state.pool[s.id].poolPrice = newPrice;
+        // Simulate naive overwrite propagating initial price & default sellable to both stores
+        state.hy[s.id].price = newPrice;
+        state.jmt[s.id].price = newPrice;
+        state.hy[s.id].sellable = true;
+        state.jmt[s.id].sellable = true;
+        touched.push("pool-" + s.id, "hy-" + s.id, "jmt-" + s.id);
+      });
+      markMission("imp");
+      if (!isHy) {
+        addLog("直接导入『顺心表』→ 同款药甲/乙价格被覆盖成 ¥12.8/¥22.0，顺心独有的丁也出现在荷韵货架！", "risk");
+        setCallout("🚨 <strong>踩坑现场！</strong>后导的『顺心表』把共有药价格盖成了 <strong>¥12.8 / ¥22.0</strong>（荷韵想卖 ¥8.8 / ¥18.8，结果卖错价！），而且荷韵店里多出了它不卖的<strong>「药品丁」</strong>！", "risk");
+      } else {
+        addLog("直接导入『荷韵表』→ 同款药甲/乙价格被覆盖成 ¥8.8/¥18.8，荷韵独有的丙也出现在济民堂货架！", "risk");
+        setCallout("🚨 <strong>踩坑现场！</strong>导入『荷韵表』后，济民堂的同款药价格被盖成了 <strong>¥8.8 / ¥18.8</strong>（济民堂想卖 ¥12.8 / ¥22.0），而且济民堂也多出了它不卖的<strong>「药品丙」</strong>！", "risk");
+      }
+      triggerFlash(touched, "risk");
+    }
+
+    function changeShelf(store, id, field, deltaOrVal) {
+      const s = BASE_SKUS.find((x) => x.id === id);
+      const item = state[store][id];
+      const storeLabel = store === "hy" ? "荷韵店" : "济民堂";
+      const otherLabel = store === "hy" ? "济民堂" : "荷韵店";
+      if (field === "price") {
+        item.price = Math.max(1, +(item.price + deltaOrVal).toFixed(1));
+        markMission("shelf");
+        addLog(`你在「${storeLabel}」货架将 ${s.name} 改为 ¥${item.price.toFixed(2)}（${otherLabel}保持不变）。`, "ok");
+        setCallout(`✅ <strong>门店层独立控制：</strong>你把 <strong>${storeLabel}</strong> 的 ${s.name} 改成了 <strong>¥${item.price.toFixed(2)}</strong>，而 <strong>${otherLabel}</strong> 的售价没有跟着变！`, "ok");
+      } else if (field === "qty") {
+        item.qty = Math.max(0, item.qty + deltaOrVal);
+        markMission("shelf");
+        addLog(`你在「${storeLabel}」货架将 ${s.name} 库存设为 ${item.qty}（${otherLabel}保持不变）。`, "ok");
+      } else if (field === "sellable") {
+        item.sellable = !item.sellable;
+        markMission("shelf");
+        addLog(`你在「${storeLabel}」货架将 ${s.name} 设为【${item.sellable ? "可售" : "不可售"}】（${otherLabel}保持不变）。`, "ok");
+        setCallout(`✅ <strong>这就是隔离的秘诀：</strong>在 <strong>${storeLabel}</strong> 把不卖的药设为<strong>「不可售」</strong>后，顾客在 ${storeLabel} 就看不到它了，但 <strong>${otherLabel}</strong> 依然正常卖！`, "ok");
+      }
+      triggerFlash([store + "-" + id], "ok");
+    }
+
+    function applyBestPractice() {
+      BASE_SKUS.forEach((s) => {
+        state.pool[s.id].exists = true;
+        state.pool[s.id].poolPrice = s.type === "jmt" ? s.jmtPrice : s.hyPrice;
+        // Heyun shelf
+        state.hy[s.id].price = s.hyPrice ?? s.jmtPrice;
+        state.hy[s.id].qty = 0;
+        state.hy[s.id].sellable = s.wantHy;
+        // JMT shelf
+        state.jmt[s.id].price = s.jmtPrice ?? s.hyPrice;
+        state.jmt[s.id].qty = 0;
+        state.jmt[s.id].sellable = s.wantJmt;
+      });
+      markMission("fix");
+      addLog("已应用【正解】：总库保留并集 4 个 → 荷韵仅可售甲(¥8.8)/乙(¥18.8)/丙(¥28.0)；济民堂仅可售甲(¥12.8)/乙(¥22.0)/丁(¥35.0)；库存均保持 0。", "ok");
+      setCallout("🎉 <strong>看下面的顾客手机预览！</strong>两边总库共用 1 份（并集 2,457 条），但顾客在<strong>荷韵店</strong>只看到荷韵的药和价，在<strong>济民堂</strong>只看到顺心的药和价，<strong>零串品、零卖错价！</strong>", "ok");
+      triggerFlash(BASE_SKUS.flatMap((s) => ["hy-" + s.id, "jmt-" + s.id]), "ok");
+    }
+
+    // Guided mission buttons
+    document.getElementById("m-del").addEventListener("click", () => {
+      if (!state.pool.A.exists) state.pool.A.exists = true;
+      togglePoolDelete("A");
+    });
+    document.getElementById("m-import").addEventListener("click", () => {
+      simImport("hy");
+      setTimeout(() => simImport("jmt"), 420);
+    });
+    document.getElementById("m-shelf").addEventListener("click", () => {
+      state.pool.A.exists = true;
+      state.pool.D.exists = true;
+      state.hy.D.sellable = true;
+      changeShelf("hy", "D", "sellable");
+    });
+    document.getElementById("m-fix").addEventListener("click", applyBestPractice);
+    document.getElementById("btn-imp-hy").addEventListener("click", () => simImport("hy"));
+    document.getElementById("btn-imp-jmt").addEventListener("click", () => simImport("jmt"));
+    document.getElementById("btn-reset").addEventListener("click", () => resetSim(false));
+
+    // Render
+    function render() {
+      // Pool
+      const poolEl = document.getElementById("pool-grid");
+      poolEl.innerHTML = BASE_SKUS.map((s) => {
+        const p = state.pool[s.id];
+        const fl = state.flash["pool-" + s.id] === "risk" ? " flash" : "";
+        const pillCls = s.type === "both" ? "pill-both" : s.type === "hy" ? "pill-hy" : "pill-jmt";
+        const pillTxt = s.type === "both" ? "两店共有 · 异价" : s.type === "hy" ? "荷韵独有" : "顺心独有";
+        return `
+          <div class="pool-item${p.exists ? "" : " deleted"}${fl}">
+            <div class="pool-item-name">${s.name}</div>
+            <div class="pool-item-meta">${s.bc}</div>
+            <div class="pill-mini ${pillCls}">${pillTxt}</div>
+            <div class="pool-price">${p.exists ? "总库记录价：¥" + p.poolPrice.toFixed(2) : "<strong>已从总库删除</strong>"}</div>
+            <button class="btn-sm ${p.exists ? "danger" : "ok"}" style="width:100%;" onclick="togglePoolDelete('${s.id}')">
+              ${p.exists ? "从总库删除" : "恢复到总库"}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      // Shelves
+      ["hy", "jmt"].forEach((store) => {
+        const el = document.getElementById("shelf-" + store);
+        el.innerHTML = BASE_SKUS.map((s) => {
+          const p = state.pool[s.id];
+          const item = state[store][s.id];
+          const fl = state.flash[store + "-" + s.id];
+          const flCls = fl === "risk" ? " flash-risk" : fl === "ok" ? " flash-ok" : "";
+          if (!p.exists) {
+            return `<div class="s-row missing${flCls}">⚠️ <strong>${s.name}</strong> 已随总库删除，本店也跟着没了</div>`;
+          }
+          const wantSell = store === "hy" ? s.wantHy : s.wantJmt;
+          const wantPrice = store === "hy" ? s.hyPrice : s.jmtPrice;
+          let warnMsg = "";
+          if (item.sellable && !wantSell) warnMsg = "⚠️ 串品：本店其实不卖这个药，建议设为「不可售」";
+          else if (item.sellable && wantSell && Math.abs(item.price - wantPrice) > 0.001) {
+            warnMsg = `⚠️ 卖错价：本店目标价 ¥${wantPrice.toFixed(2)}，当前是 ¥${item.price.toFixed(2)}`;
+          }
+          return `
+            <div class="s-row${item.sellable ? "" : " off"}${warnMsg ? " warn" : ""}${flCls}">
+              <div class="s-top">
+                <span class="s-name">${s.name}</span>
+                <span class="s-status ${item.sellable ? "st-on" : "st-off"}">${item.sellable ? "可售" : "不可售（已隔离）"}</span>
+              </div>
+              ${warnMsg ? `<div class="s-warn-tag">${warnMsg}</div>` : ""}
+              <div class="s-ctrl">
+                <div class="ctrl-grp" title="调整本店售价">
+                  <button onclick="changeShelf('${store}','${s.id}','price',-1)">-</button>
+                  <span>¥${item.price.toFixed(1)}</span>
+                  <button onclick="changeShelf('${store}','${s.id}','price',1)">+</button>
+                </div>
+                <div class="ctrl-grp" title="调整本店库存">
+                  <button onclick="changeShelf('${store}','${s.id}','qty',-5)">-</button>
+                  <span>库存 ${item.qty}</span>
+                  <button onclick="changeShelf('${store}','${s.id}','qty',5)">+</button>
+                </div>
+                <button class="btn-sm ${item.sellable ? "" : "ok"}" onclick="changeShelf('${store}','${s.id}','sellable')">
+                  ${item.sellable ? "设为不可售" : "设为可售"}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+
+      // Customer Phone Preview
+      ["hy", "jmt"].forEach((store) => {
+        const visible = BASE_SKUS.filter((s) => state.pool[s.id].exists && state[store][s.id].sellable);
+        document.getElementById("phone-" + store + "-cnt").textContent = visible.length + " 个可见";
+        const box = document.getElementById("phone-" + store);
+        if (!visible.length) {
+          box.innerHTML = `<div class="phone-empty">暂无可售商品</div>`;
+          return;
+        }
+        box.innerHTML = visible.map((s) => {
+          const item = state[store][s.id];
+          const wantSell = store === "hy" ? s.wantHy : s.wantJmt;
+          const wantPrice = store === "hy" ? s.hyPrice : s.jmtPrice;
+          let badge = "";
+          if (!wantSell) badge = `<span class="p-badge-err">串品</span>`;
+          else if (Math.abs(item.price - wantPrice) > 0.001) badge = `<span class="p-badge-err">错价</span>`;
+          return `
+            <div class="phone-item">
+              <span>${s.name.split("（")[0]}${badge}</span>
+              <strong>¥${item.price.toFixed(2)} <span style="font-weight:400;color:#78716c;font-size:11px;">(存${item.qty})</span></strong>
+            </div>
+          `;
+        }).join("");
+      });
+
+      // Log
+      document.getElementById("log-box").innerHTML = logs.map((l) => `<div class="log-line ${l.cls}">${l.msg}</div>`).join("");
+    }
+
+    resetSim(false);
+
+    // ======= Decision Builder =======
+    const answers = { arch: "keep", stock: "zero", test: "yes" };
+    const replyText = document.getElementById("reply-text");
+    function updateReply() {
+      const a1 = answers.arch === "keep"
+        ? "保持现有同一商家主体，按「总库合并建 2,457 条（1 次）+ 门店层分开刷价和可售隔离」推进。"
+        : "先不急着分店配品，准备联系京东 BD 评估把两家店拆成两个独立商家主体。";
+      const a2 = answers.stock === "zero"
+        ? "两家店库存先都保持 0，等开业前再填实际库存。"
+        : "后续我补充两家店各自的库存表，按表刷入库存。";
+      const a3 = answers.test === "yes"
+        ? "正式全量配置前，先拿 1 个商品实测确认单店改价/改可售不会影响另一家店。"
+        : "跳过单品测试，直接全量配置。";
+      replyText.textContent =
+        "我看完模拟演示明白了，后面按这个方案来：\n" +
+        "1）" + a1 + "\n" +
+        "2）" + a2 + "\n" +
+        "3）" + a3;
+    }
+    document.querySelectorAll(".q-block").forEach((block) => {
+      const q = block.dataset.q;
+      block.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          block.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          answers[q] = btn.dataset.val;
+          updateReply();
+        });
+      });
+    });
+    updateReply();
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("copy-btn");
+      try {
+        await navigator.clipboard.writeText(replyText.textContent);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = replyText.textContent;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      btn.textContent = "已复制 ✓";
+      setTimeout(() => { btn.textContent = "一键复制"; }, 1800);
+    });
+  </script>
+</body>
+</html>
